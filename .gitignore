@@ -1,0 +1,14 @@
+# Local editor/tooling state
+.agents/
+.codex/
+.history/
+.history-files/
+
+# Scratch files
+look.json
+*.tmp
+*.bak
+
+# OS noise
+.DS_Store
+Thumbs.db
