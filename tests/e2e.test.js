@@ -5,26 +5,17 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const MIME = {
-  '.html': 'text/html', '.js': 'text/javascript',
-  '.css': 'text/css', '.json': 'application/json',
-};
 
 const LLM_BASE = 'http://127.0.0.1:1234/v1';
 const LLM_MODEL = 'gemma-4-12b-it';
 
-// ── tiny static server ──────────────────────────────────────────────
+// ── start the real Express server ───────────────────────────────────
 let server;
 function startServer() {
+  const { createServer } = require(path.join(ROOT, 'server'));
   return new Promise(resolve => {
-    server = http.createServer((req, res) => {
-      const fp = path.join(ROOT, req.url === '/' ? 'index.html' : req.url);
-      fs.readFile(fp, (err, data) => {
-        if (err) { res.writeHead(404); res.end(); return; }
-        res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'text/plain' });
-        res.end(data);
-      });
-    }).listen(0, '127.0.0.1', () => resolve(server.address().port));
+    server = createServer(0);
+    server.on('listening', () => resolve(server.address().port));
   });
 }
 function stopServer() { server.close(); }
@@ -111,49 +102,46 @@ async function setPanelHeader(text) {
   }, text);
 }
 
-// ── pre-seed IndexedDB ──────────────────────────────────────────────
+// ── pre-seed settings via REST API ──────────────────────────────────
 async function seedProviders() {
-  await page.evaluate((model) => {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open('CrucibleDB', 1);
-      req.onerror = () => reject(req.error);
-      req.onsuccess = () => {
-        const d = req.result;
-        const tx = d.transaction('settings', 'readwrite');
-        tx.objectStore('settings').put({
-          key: 'providers',
-          value: {
-            remote_openai: {
-              name: 'LM Studio', base_url: 'http://127.0.0.1:1234/v1',
-              api_key: '', model: model,
-              defaults: { temperature: 0.2, max_tokens: 4000 },
-            },
-            laptop_local: {
-              name: 'LM Studio (Local)', base_url: 'http://127.0.0.1:1234/v1',
-              api_key: '', model: model,
-              defaults: { temperature: 0.2, max_tokens: 4000 },
-            },
-            structurer_local: {
-              name: 'Structurer', base_url: 'http://127.0.0.1:1234/v1',
-              api_key: '', model: model,
-              defaults: { temperature: 0, max_tokens: 4000 },
-            },
-          },
-        });
-        tx.objectStore('settings').put({
-          key: 'routing',
-          value: { route12: 'remote_openai', route36: 'remote_openai', structurer: '' },
-        });
-        tx.oncomplete = resolve;
-        tx.onerror = () => reject(tx.error);
-      };
-    });
-  }, LLM_MODEL);
+  const providers = {
+    remote_openai: {
+      name: 'LM Studio', base_url: 'http://127.0.0.1:1234/v1',
+      api_key: '', model: LLM_MODEL,
+      defaults: { temperature: 0.2, max_tokens: 4000 },
+    },
+    laptop_local: {
+      name: 'LM Studio (Local)', base_url: 'http://127.0.0.1:1234/v1',
+      api_key: '', model: LLM_MODEL,
+      defaults: { temperature: 0.2, max_tokens: 4000 },
+    },
+    structurer_local: {
+      name: 'Structurer', base_url: 'http://127.0.0.1:1234/v1',
+      api_key: '', model: LLM_MODEL,
+      defaults: { temperature: 0, max_tokens: 4000 },
+    },
+  };
+  const routing = { route12: 'remote_openai', route36: 'remote_openai', structurer: '' };
+
+  const res1 = await fetch(`http://127.0.0.1:${PORT}/api/settings/providers`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(providers),
+  });
+  if (!res1.ok) throw new Error(`Failed to seed providers: ${res1.status}`);
+
+  const res2 = await fetch(`http://127.0.0.1:${PORT}/api/settings/routing`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(routing),
+  });
+  if (!res2.ok) throw new Error(`Failed to seed routing: ${res2.status}`);
 }
 
 // ── keypress gate (terminal input) ──────────────────────────────────
 
 function waitForTerminalInput(testName) {
+  if (process.env.NON_INTERACTIVE || !process.stdin.isTTY) {
+    return Promise.resolve();
+  }
   return new Promise(resolve => {
     process.stdout.write(`\n  ⏸ Press ENTER to run: ${testName}`);
     const onData = () => {

@@ -73,8 +73,17 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n  Crucible running at http://localhost:${PORT}\n`);
-});
+function createServer(port) {
+  const srv = app.listen(port, () => {
+    console.log(`\n  Crucible running at http://localhost:${srv.address().port}\n`);
+  });
+  return srv;
+}
+
+if (require.main === module) {
+  createServer(PORT);
+}
+
+module.exports = { app, createServer };
 
 

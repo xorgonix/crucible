@@ -185,6 +185,8 @@ ${JSON.stringify((inputs.stage_3_modules||{}).modules||[],null,2)}
 
 IMPORTANT: Consider ownership_model, data_retention, privacy, and auditability from the scope gate above.
 
+CRITICAL — Review every module from Stage 3 above. Each module requires its own set of entities. Do NOT just define the obvious top-level entities (e.g. User, Project). You must also include: supporting entities (e.g. Transaction, ExpenseCategory, CategoryRule, InvoiceLineItem, SyncJob, AuditLog), join/junction tables for many-to-many relationships, and any lookup or configuration tables the modules need. If a module mentions a concept, there MUST be an entity for it.
+
 Return a JSON object with exactly these keys:
 - entities — array of entity objects, each with:
   - name (string, PascalCase entity name)
@@ -214,7 +216,9 @@ ${JSON.stringify(inputs.stage_4_scope||{},null,2)}
 Modules:
 ${JSON.stringify((inputs.stage_3_modules||{}).modules||[],null,2)}
 
-IMPORTANT: Define roles and permissions. For single-user apps, explicitly say "single-user, no roles" rather than inventing unnecessary roles. For multi-user apps, define who can view, create, edit, and delete what.
+CRITICAL — Determine the access model from the Scope & Assumptions and Modules above:
+- If the project is a single-user MVP or solo freelancer tool (check for keywords like "solo", "single user", "personal", "my own", "single-user"), the roles_and_permissions array MUST contain exactly ONE role: role "Owner" with full permissions and a note saying "Single-user MVP — no multi-user roles required." Do NOT invent Admin, Viewer, Editor, or any other roles.
+- Only if the scope explicitly describes multiple user types should you define multiple roles. Reference the specific user types mentioned in the scope.
 
 Return a JSON object with exactly these keys:
 - screens — array of screen objects, each with:
@@ -289,6 +293,8 @@ ${JSON.stringify(inputs.stage_4_scope||{},null,2)}
 
 Modules:
 ${JSON.stringify((inputs.stage_3_modules||{}).modules||[],null,2)}
+
+CRITICAL — You MUST create at least one epic covering EVERY module from Stage 3 above. List each module name and ensure it has a corresponding epic with user stories. Do not skip modules or combine unrelated modules into one epic. The backlog is incomplete if any in-scope module is missing coverage.
 
 Return a JSON object with exactly these keys:
 - epics — array of epic objects, each with: name (string), description (string), stories (array of story objects, each with: title (string), user_story (string in "As a [role], I want [feature] so that [benefit]" format), acceptance_criteria (array of strings), dependencies (array of strings), priority (one of "must", "should", "could"), estimated_effort (one of "small", "medium", "large"), implementation_notes (string))
