@@ -213,7 +213,7 @@ async function testPipelineScreen() {
   await page.waitForFunction(() => currentScreen === 'stage-runner');
   await new Promise(r => setTimeout(r, 300));
   const stages = await page.evaluate(() => STAGE_DEFS.length);
-  if (stages !== 6) throw new Error(`Expected 6 stages, got ${stages}`);
+  if (stages !== 10) throw new Error(`Expected 10 stages, got ${stages}`);
 }
 
 async function testRunStage1() {
@@ -453,6 +453,68 @@ async function testRunStage8() {
   await logToPanel('Stage 8 — Execution Plan', 'pass', `${result.latency}ms`);
 }
 
+async function testApproveStage8() {
+  await page.evaluate(() => {
+    currentProject.stage_outputs.stage_8.status = 'approved';
+    currentProject.stage_outputs.stage_8.time_to_accept_seconds = 5000;
+    invalidateDownstream(currentProject, 8);
+    db.saveProject(currentProject);
+  });
+  await page.evaluate(() => renderApp());
+  await new Promise(r => setTimeout(r, 500));
+}
+
+async function testRunStage9() {
+  if (!llmAvailable) throw new Error('LM Studio not reachable');
+  console.log('    → Selecting Stage 9 in UI...');
+  await page.evaluate(() => { currentStageId = 9; renderApp(); });
+  await new Promise(r => setTimeout(r, 500));
+  console.log('    → Calling LLM for Stage 9 (Execution Plan)...');
+  const result = await page.evaluate(async () => {
+    try {
+      const r = await runStage(currentProject, 9, 'remote_openai', '');
+      currentProject.stage_outputs.stage_9 = r;
+      await db.saveProject(currentProject);
+      return { status: r.status, latency: r.current?.latency_ms };
+    } catch (e) { throw e; }
+  });
+  await page.evaluate(() => renderApp());
+  await new Promise(r => setTimeout(r, 800));
+  if (result.status !== 'draft') throw new Error(`Status: ${result.status}`);
+  await logToPanel('Stage 9 — Execution Plan', 'pass', `${result.latency}ms`);
+}
+
+async function testApproveStage9() {
+  await page.evaluate(() => {
+    currentProject.stage_outputs.stage_9.status = 'approved';
+    currentProject.stage_outputs.stage_9.time_to_accept_seconds = 5000;
+    invalidateDownstream(currentProject, 9);
+    db.saveProject(currentProject);
+  });
+  await page.evaluate(() => renderApp());
+  await new Promise(r => setTimeout(r, 500));
+}
+
+async function testRunStage10() {
+  if (!llmAvailable) throw new Error('LM Studio not reachable');
+  console.log('    → Selecting Stage 10 in UI...');
+  await page.evaluate(() => { currentStageId = 10; renderApp(); });
+  await new Promise(r => setTimeout(r, 500));
+  console.log('    → Calling LLM for Stage 10 (Implementation Backlog & Test Plan)...');
+  const result = await page.evaluate(async () => {
+    try {
+      const r = await runStage(currentProject, 10, 'remote_openai', '');
+      currentProject.stage_outputs.stage_10 = r;
+      await db.saveProject(currentProject);
+      return { status: r.status, latency: r.current?.latency_ms };
+    } catch (e) { throw e; }
+  });
+  await page.evaluate(() => renderApp());
+  await new Promise(r => setTimeout(r, 800));
+  if (result.status !== 'draft') throw new Error(`Status: ${result.status}`);
+  await logToPanel('Stage 10 — Implementation Backlog', 'pass', `${result.latency}ms`);
+}
+
 async function testExportMarkdown() {
   const md = await page.evaluate(() => generateMarkdownExport(currentProject, 'client'));
   if (!md.includes('E2E Test Project')) throw new Error('Missing project title');
@@ -470,7 +532,7 @@ async function testExportJSON() {
   const json = await page.evaluate(() => JSON.stringify(currentProject, null, 2));
   const parsed = JSON.parse(json);
   if (!parsed.project_id) throw new Error('Missing project_id');
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= 10; i++) {
     if (!parsed.stage_outputs[`stage_${i}`]?.current?.output_json) throw new Error(`Missing stage ${i} output`);
   }
   const outDir = path.join(__dirname, 'output');
@@ -556,15 +618,19 @@ async function testExportDB() {
     ['Approve Stage 2',         testApproveStage2],
     ['Run Stage 3 — MVP Modules',         testRunStage3],
     ['Approve Stage 3',         testApproveStage3],
-    ['Run Stage 4 — Technology Stack',     testRunStage4],
+    ['Run Stage 4 — Scope & Assumptions Gate', testRunStage4],
     ['Approve Stage 4',         testApproveStage4],
-    ['Run Stage 5 — Data Model',           testRunStage5],
+    ['Run Stage 5 — Technology Stack',     testRunStage5],
     ['Approve Stage 5',         testApproveStage5],
-    ['Run Stage 6 — Screens & APIs',       testRunStage6],
+    ['Run Stage 6 — Data Model',           testRunStage6],
     ['Approve Stage 6',         testApproveStage6],
-    ['Run Stage 7 — Risk Register',        testRunStage7],
+    ['Run Stage 7 — Screens, APIs & Permissions', testRunStage7],
     ['Approve Stage 7',         testApproveStage7],
-    ['Run Stage 8 — Execution Plan',       testRunStage8],
+    ['Run Stage 8 — Risk Register',        testRunStage8],
+    ['Approve Stage 8',         testApproveStage8],
+    ['Run Stage 9 — Execution Plan',       testRunStage9],
+    ['Approve Stage 9',         testApproveStage9],
+    ['Run Stage 10 — Implementation Backlog & Test Plan', testRunStage10],
     ['Export Markdown',         testExportMarkdown],
     ['Export Discovery Brief',  testExportBrief],
     ['Export JSON Bundle',      testExportJSON],

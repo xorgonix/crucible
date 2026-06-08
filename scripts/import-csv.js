@@ -84,9 +84,13 @@ function mapRowToProject(headers, row) {
       stage_4: { stage_id: 4, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
       stage_5: { stage_id: 5, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
       stage_6: { stage_id: 6, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
+      stage_7: { stage_id: 7, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
+      stage_8: { stage_id: 8, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
+      stage_9: { stage_id: 9, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
+      stage_10: { stage_id: 10, status: 'empty', current: null, history: [], human_edits: [], stage_notes: '', time_to_accept_seconds: null },
     },
     notes: [],
-    metadata: { created_at: now, updated_at: now, version: '1.1' },
+    metadata: { created_at: now, updated_at: now, version: '1.2' },
   };
 }
 

@@ -3,7 +3,7 @@
 
 ## Overview
 
-Crucible is a single-user consulting discovery workbench. It transforms raw client input, call notes, and messy briefs into structured engineering blueprints through an 8-stage AI-powered pipeline.
+Crucible is a single-user consulting discovery workbench. It transforms raw client input, call notes, and messy briefs into structured engineering blueprints through a 10-stage AI-powered pipeline.
 
 - **Node.js/Express server** with SQLite backend (`better-sqlite3`)
 - **REST API** — all data persisted in a local SQLite database (`data/crucible.db`)
@@ -129,18 +129,20 @@ Click **Edit JSON** to open the output in a text editor. After saving:
 
 ---
 
-## The 8 Stages
+## The 10 Stages
 
 | # | Name | Role | Key Inputs |
 |---|---|---|---|
 | 1 | Signal Extraction | Senior Product Strategist | Raw client message, live notes |
 | 2 | Intent Synthesis | AI Product Architect | Raw message, stage 1 signals, live notes, phone notes |
 | 3 | MVP Module Definition | Systems Architect | Stage 2 intent |
-| 4 | Technology Stack | Solutions Architect | Stage 3 modules, stage 2 intent |
-| 5 | Data Model | Data Architect | Stage 4 tech stack, stage 3 modules |
-| 6 | Screens & APIs | Product Engineer | Stage 5 data model, stage 3 modules |
-| 7 | Risk Register | Technical Risk Auditor | Stage 6 screens, stage 4 tech stack |
-| 8 | Execution Plan | Engineering Program Manager | Stage 7 risks, stage 3 modules |
+| 4 | Scope & Assumptions Gate | Discovery Scope Reviewer | Raw message, live notes, phone notes, stage 1 signals, stage 2 intent, stage 3 modules |
+| 5 | Technology Stack | Solutions Architect | Stage 4 scope, stage 3 modules, stage 2 intent |
+| 6 | Data Model | Data Architect | Stage 5 tech stack, stage 4 scope, stage 3 modules |
+| 7 | Screens, APIs & Permissions | Product Engineer | Stage 6 data model, stage 5 tech stack, stage 4 scope, stage 3 modules |
+| 8 | Risk Register | Technical Risk Auditor | Stage 7 screens, stage 6 data model, stage 5 tech stack, stage 4 scope |
+| 9 | Execution Plan | Engineering Program Manager | Stage 8 risks, stage 7 screens, stage 6 data model, stage 3 modules |
+| 10 | Implementation Backlog & Test Plan | Implementation Planner | Stage 9 execution, stage 8 risks, stage 7 screens, stage 6 data model, stage 5 tech stack, stage 4 scope, stage 3 modules |
 
 Each stage's output feeds downstream stages. Changing an upstream stage cascades staleness forward.
 
@@ -293,7 +295,7 @@ The test runner is interactive — press Enter in the terminal to advance each t
 Each project stores:
 - `project_id` — unique identifier
 - `title`, `client_name`, `raw_message`, `live_notes`, `phone_notes`
-- `stage_outputs` — map of 8 stages, each with:
+- `stage_outputs` — map of 10 stages, each with:
   - `status` — empty / draft / approved / stale / failed
   - `current` — latest output with metadata
   - `history` — array of previous outputs

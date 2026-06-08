@@ -23,7 +23,7 @@ if (!csvPath) {
   console.log('  --stages=1-3    Run stages 1 through 3 (default)');
   console.log('  --stages=1-2    Run stages 1 and 2 only');
   console.log('  --stages=1-6    Run stages 1 through 6');
-  console.log('  --stages=1-8    Run all 8 stages');
+  console.log('  --stages=1-10   Run all 10 stages');
   console.log('  --dry-run       Show CSV parsing without running');
   process.exit(1);
 }
@@ -218,7 +218,7 @@ async function approveStage(page, stageId) {
 
       // run each stage
       for (const stageId of STAGES) {
-        const stageName = ['Signal Extraction', 'Intent Synthesis', 'MVP Modules', 'Technology Stack', 'Data Model', 'Screens & APIs', 'Risk Register', 'Execution Plan'][stageId - 1];
+        const stageName = ['Signal Extraction', 'Intent Synthesis', 'MVP Modules', 'Scope & Assumptions Gate', 'Technology Stack', 'Data Model', 'Screens, APIs & Permissions', 'Risk Register', 'Execution Plan', 'Implementation Backlog & Test Plan'][stageId - 1];
         log(`  Stage ${stageId} — ${stageName}... `);
 
         const provider = stageId <= 2 ? 'laptop_local' : 'laptop_local';
