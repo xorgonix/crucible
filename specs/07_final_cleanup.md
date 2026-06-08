@@ -1,3 +1,4 @@
+
 # Feature 9: Avoid surprising `<base target="_blank">`
 
 Remove this line unless required:
@@ -24,3 +25,5 @@ Option B: remove service worker registration entirely for now.
 Do **not** spend time building a full offline PWA system yet.
 
 ---
+
+

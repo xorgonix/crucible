@@ -1,3 +1,4 @@
+
 # Codex Specification: Improve Crucible Personal Discovery Pipeline
 
 ## Project context
@@ -45,3 +46,4 @@ This must remain a simple personal tool.
 # Important caution
 
 The current app is already functional enough to preserve. Do not “modernize” it. Do not improve architecture unless the current feature requires it. This is a personal field tool, not a production SaaS application.
+

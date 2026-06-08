@@ -1,3 +1,4 @@
+
 # Feature 6: Safer runtime checks
 
 ## Goal
@@ -36,3 +37,5 @@ Before running a stage:
 Do not call the model if preflight fails.
 
 ---
+
+

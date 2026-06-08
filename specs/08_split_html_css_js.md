@@ -1,3 +1,4 @@
+
 # Feature 8: Split single-file app into HTML, CSS, and JS files
 
 ## Goal
@@ -31,3 +32,4 @@ Create:
 - JavaScript runs without syntax errors.
 - Existing project workflow still works.
 - Browser console has no new errors caused by the split.
+

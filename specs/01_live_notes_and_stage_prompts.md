@@ -1,3 +1,4 @@
+
 # Feature 1: Add “Live Discovery Notes”
 
 ## Goal
@@ -128,3 +129,5 @@ Copy Questions
 Clicking it copies the questions to clipboard as plain text.
 
 ---
+
+

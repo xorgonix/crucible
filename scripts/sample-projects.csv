@@ -1,0 +1,12 @@
+
+title,client,description,notes
+Finance Tracker,Acme Corp,"Build a personal finance app for tracking income, expenses, and invoices with monthly reports","Budget is $50k, timeline 3 months"
+Task Manager,Widget Inc,"Team task management system with drag-and-drop boards and real-time updates","Prefers Trello-like UX, needs Slack integration"
+E-commerce Platform,ShopNow,"Full-stack marketplace with product listings, cart, checkout, and payment processing","Stripe integration required, mobile-first design"
+Customer Portal,DataFlow,"Self-service dashboard for clients to view reports, submit tickets, and manage billing","Must integrate with existing Salesforce CRM"
+Internal Wiki,DevTeam,"Knowledge base for engineering docs, runbooks, and onboarding guides","Markdown support, search, and access control"
+HR Dashboard,PeopleFirst,"Employee directory, PTO tracking, performance reviews, and org chart","SSO with Azure AD, mobile responsive"
+Booking System,HealthPlus,"Appointment scheduling for clinics with provider availability and patient reminders","SMS reminders via Twilio, HIPAA compliant"
+Inventory Manager,QuickStock,"Real-time inventory tracking with barcode scanning, low-stock alerts, and purchase orders","Multi-warehouse support, integrates with Shopify"
+
+

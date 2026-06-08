@@ -3,9 +3,15 @@
 .codex/
 .history/
 .history-files/
+.chrome-smoke/
+tests/.chrome-profile/
+tests/.browser-profile/
+tests/output/
+data/
 
 # Scratch files
 look.json
+all_files.txt
 *.tmp
 *.bak
 

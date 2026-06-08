@@ -1,3 +1,4 @@
+
 # Feature 7: Preserve exports, but respect checkboxes
 
 The Deliverables screen currently has checkboxes for including executive summary, stages, notes, JSON metadata, etc. Make those checkboxes actually affect output.
@@ -18,3 +19,5 @@ For engineering export:
 If a checkbox does nothing, either wire it up or remove it.
 
 ---
+
+

@@ -1,3 +1,4 @@
+
 # Feature 8: Improve settings persistence display
 
 ## Current problem
@@ -16,3 +17,5 @@ When rendering Settings:
     - `structurer: structurer_local`
 
 ---
+
+

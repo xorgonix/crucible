@@ -1,4 +1,5 @@
 
+
 # Feature 3: Add “Internal vs Client-Safe” language
 
 ## Goal
@@ -95,3 +96,5 @@ Markdown structure:
 Do not include raw JSON in this export.
 
 ---
+
+
